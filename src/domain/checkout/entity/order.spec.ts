@@ -40,4 +40,25 @@ describe("Order unit tests", () => {
       const order = new Order("o1", "c1", [item]);
     }).toThrowError("Quantity must be greater than 0");
   });
+
+  it("should add an item and recalculate total", () => {
+    const item = new OrderItem("i1", "Item 1", 100, "p1", 2);
+    const order = new Order("o1", "c1", [item]);
+
+    order.addItem(new OrderItem("i2", "Item 2", 50, "p2", 3));
+
+    expect(order.items).toHaveLength(2);
+    expect(order.total()).toBe(350);
+  });
+
+  it("should not add an item with quantity less or equal zero", () => {
+    const item = new OrderItem("i1", "Item 1", 100, "p1", 2);
+    const order = new Order("o1", "c1", [item]);
+
+    expect(() => {
+      order.addItem(new OrderItem("i2", "Item 2", 50, "p2", 0));
+    }).toThrowError("Quantity must be greater than 0");
+    expect(order.items).toHaveLength(1);
+    expect(order.total()).toBe(200);
+  });
 });

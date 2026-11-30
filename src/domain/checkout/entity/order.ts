@@ -43,6 +43,14 @@ export default class Order {
     return true;
   }
 
+  addItem(item: OrderItem): void {
+    if (item.quantity <= 0) {
+      throw new Error("Quantity must be greater than 0");
+    }
+    this._items = [...this._items, item];
+    this._total = this.total();
+  }
+
   total(): number {
     return this._items.reduce((acc, item) => acc + item.total(), 0);
   }
